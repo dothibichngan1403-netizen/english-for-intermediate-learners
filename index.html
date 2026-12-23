@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="vi" data-font-scale="md" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f4f3d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="English B1–B2" />
+  <meta name="application-name" content="English B1–B2" />
+  <meta name="description" content="English for Intermediate Learners (B1–B2 CEFR) — Coaching Ngân Đỗ. Ứng dụng luyện giao tiếp câu dài, hội thoại phân vai, mô tả 80–400 từ, thuyết trình 1–10 phút và cập nhật chủ đề mới trên mọi thiết bị." />
+  <title>English for Intermediate Learners — Coaching Ngân Đỗ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Contemporary Editorial Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="window.switchTab('today')" role="button" tabindex="0" aria-label="Quay về trang chủ">
+        <img src="h3.png" alt="Coaching Ngân Đỗ" class="brand-avatar" />
+        <div>
+          <h1 class="brand-title">English for Intermediate Learners</h1>
+          <p class="brand-sub">Luyện giao tiếp tự nhiên B1–B2 · Thoải mái, không chấm điểm</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Vision & Reading Comfort Controls -->
+        <div class="comfort-controls" role="group" aria-label="Điều chỉnh thị lực">
+          <div class="scale-group" role="group" aria-label="Cỡ chữ">
+            <button type="button" class="comfort-btn" data-scale-btn="sm" onclick="window.setFontScale('sm')" title="Cỡ chữ gọn (16.5px)">A-</button>
+            <button type="button" class="comfort-btn active" data-scale-btn="md" onclick="window.setFontScale('md')" title="Cỡ chữ chuẩn dễ đọc (17.5px)">A</button>
+            <button type="button" class="comfort-btn" data-scale-btn="lg" onclick="window.setFontScale('lg')" title="Cỡ chữ lớn thoáng mắt (19.5px)">A+</button>
+          </div>
+          <span class="comfort-divider" aria-hidden="true"></span>
+          <button type="button" id="theme-toggle-btn" class="comfort-btn theme-btn" onclick="window.toggleReadingTheme()" title="Chuyển nền dịu mắt">
+            ☀️ Sáng dịu
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-sm btn-secondary" onclick="window.openGuideModal()">
+          Hướng dẫn
+        </button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="window.openInstallModal()">
+          Cài đặt
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navigation (8 access points — Section 9) -->
+    <div class="main-nav-wrap">
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-btn active" data-tab="today" onclick="window.switchTab('today')">
+          Bài hôm nay
+        </button>
+        <button type="button" class="nav-btn" data-tab="lessons" onclick="window.switchTab('lessons')">
+          20 bài nền tảng <span class="nav-badge">20</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="conversation" onclick="window.switchTab('conversation')">
+          Luyện hội thoại
+        </button>
+        <button type="button" class="nav-btn" data-tab="descriptive" onclick="window.switchTab('descriptive')">
+          Luyện mô tả
+        </button>
+        <button type="button" class="nav-btn" data-tab="publicSpeaking" onclick="window.switchTab('publicSpeaking')">
+          Nói trước đám đông
+        </button>
+        <button type="button" class="nav-btn" data-tab="trending" onclick="window.switchTab('trending')">
+          Cập nhật chủ đề mới
+        </button>
+        <button type="button" class="nav-btn" data-tab="library" onclick="window.switchTab('library')">
+          Bài đã lưu <span id="nav-saved-count" class="nav-badge">0</span>
+        </button>
+        <button type="button" class="nav-btn" onclick="window.openGuideModal()">
+          Hướng dẫn sử dụng
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Content -->
+  <main id="app-main-view" class="app-container"></main>
+
+  <!-- Mobile Bottom Navigation (visible on <= 680px) -->
+  <nav class="mobile-bottom-nav" aria-label="Điều hướng điện thoại">
+    <button type="button" class="mobile-nav-btn active" data-tab="today" onclick="window.switchTab('today')">
+      <span class="mobile-nav-icon" aria-hidden="true">🏠</span>
+      <span>Hôm nay</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="lessons" onclick="window.switchTab('lessons')">
+      <span class="mobile-nav-icon" aria-hidden="true">📚</span>
+      <span>20 bài</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="conversation" onclick="window.switchTab('conversation')">
+      <span class="mobile-nav-icon" aria-hidden="true">💬</span>
+      <span>Hội thoại</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="publicSpeaking" onclick="window.switchTab('publicSpeaking')">
+      <span class="mobile-nav-icon" aria-hidden="true">🎤</span>
+      <span>Đám đông</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="trending" onclick="window.switchTab('trending')">
+      <span class="mobile-nav-icon" aria-hidden="true">🌍</span>
+      <span>Chủ đề</span>
+    </button>
+  </nav>
+
+  <!-- Usage Guide Modal (Section 9) -->
+  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-brand-row">
+          <img src="h3.png" alt="Coaching Ngân Đỗ" class="modal-avatar" />
+          <div>
+            <span class="badge badge-brand">CHÀO MỪNG BẠN ĐẾN VỚI ỨNG DỤNG</span>
+            <h2 id="guide-modal-title" class="editorial-title modal-title">Hướng dẫn sử dụng nhanh</h2>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="window.closeGuideModal()">Bỏ qua &amp; Học ngay</button>
+      </div>
+
+      <p class="modal-lead">
+        Bạn có thể bắt đầu học ngay mà <strong>không cần đăng ký tài khoản hay làm khảo sát</strong>. Giao diện sử dụng phông chữ <strong>Fraunces &amp; Inter</strong> cùng thanh điều chỉnh cỡ chữ <strong>A- / A / A+</strong> và nền <strong>Dịu mắt</strong> ở góc trên để bạn học lâu vẫn thoải mái nhất.
+      </p>
+
+      <div class="feedback-grid modal-grid">
+        <div class="feedback-item">
+          <strong>1. Chọn một trong 20 bài nền tảng</strong>
+          Vào mục <strong>20 bài nền tảng</strong> để lọc theo cấp độ và chọn bất kỳ chủ đề nào từ B1 đến B2, hoặc bấm <strong>Tiếp tục bài đang học</strong> ngay trên trang chính.
+        </div>
+        <div class="feedback-item">
+          <strong>2. Nghe bài &amp; Bật/Tắt bản dịch</strong>
+          Mỗi bài có nút <strong>Nghe toàn bài</strong>, nghe từng câu, chỉnh tốc độ <strong>0.8x / 1.0x / 1.15x</strong>, ẩn/hiện bản dịch và nút <strong>Đọc thoáng</strong> để giảm nhiễu thị giác.
+        </div>
+        <div class="feedback-item">
+          <strong>3. Đọc một mình hoặc Luyện hai vai với máy</strong>
+          Trong phòng hội thoại, bạn linh hoạt chọn: <em>Đọc một mình</em>, <em>Luyện hai vai (Máy A – Bạn B)</em>, <em>Đổi vai</em>, <em>Nghe rồi đọc (Shadowing)</em> hoặc <em>Đọc theo lượt</em>.
+        </div>
+        <div class="feedback-item">
+          <strong>4. Ghi âm &amp; Xem nhận xét bằng lời</strong>
+          Bấm <strong>Bắt đầu ghi âm luyện nói</strong> để thu giọng cục bộ, nghe lại bản ghi và xem 6 mục nhận xét khích lệ bằng lời (không chấm điểm, không trừ lỗi giọng địa phương).
+        </div>
+        <div class="feedback-item">
+          <strong>5. Luyện bài nói 1, 5 hoặc 10 phút</strong>
+          Vào mục <strong>Nói trước đám đông</strong>, chọn phiên bản độ dài phù hợp và luyện qua 5 mức hỗ trợ: Bài mẫu → Dàn ý → Từ khóa → Tự nói có đếm giờ → Hỏi đáp Q&amp;A.
+        </div>
+        <div class="feedback-item">
+          <strong>6. Dùng từ khóa để ứng biến</strong>
+          Ở cuối mục Nói trước đám đông, bấm <strong>Bốc chủ đề ngẫu nhiên</strong>, bật đồng hồ chuẩn bị 45 giây và tập nối các từ khóa gợi ý thành câu hoàn chỉnh.
+        </div>
+      </div>
+
+      <div class="feedback-item modal-highlight">
+        <strong>7. Cập nhật chủ đề mới &amp; Lưu bài yêu thích</strong>
+        Vào mục <strong>Cập nhật chủ đề mới</strong> để khám phá 7 lĩnh vực có ngày cập nhật và nguồn tham khảo xác thực, hoặc dùng khung <strong>Thêm chủ đề của tôi</strong> để tự tạo bài luyện cá nhân và lưu vào <strong>Bài đã lưu</strong>.
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="window.closeGuideModal(); window.openInstallModal();">Xem cách cài đặt app</button>
+        <button type="button" class="btn btn-primary" onclick="window.closeGuideModal()">Đã hiểu · Bắt đầu luyện tập</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Device Installation Modal (Section 11 — Universal Multi-Device PWA) -->
+  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-accent">CÀI ĐẶT TRÊN MỌI THIẾT BỊ (MỤC 11)</span>
+          <h2 id="install-modal-title" class="editorial-title modal-title">Cài app lên điện thoại, máy tính bảng &amp; laptop</h2>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" onclick="window.closeInstallModal()">Đóng</button>
+      </div>
+
+      <!-- Auto-detected Device Banner -->
+      <div id="detected-device-banner" class="device-detect-box"></div>
+
+      <!-- QR Code & Public HTTPS URL Card -->
+      <div class="install-qr-card">
+        <img src="icons/qr-app.png" alt="Mã QR mở ứng dụng English for Intermediate Learners" class="qr-image" />
+        <div class="install-qr-info">
+          <strong class="install-qr-title">Mở nhanh trên điện thoại, máy tính bảng hoặc thiết bị khác</strong>
+          <p class="compact-p text-muted">Quét mã QR bằng camera điện thoại hoặc mở trực tiếp đường dẫn HTTPS dưới đây trên bất kỳ thiết bị nào có trình duyệt web:</p>
+          <div class="install-url-box">
+            <code id="public-app-url-text">https://dothibichngan1403-netizen.github.io/english-for-intermediate-learners/</code>
+          </div>
+          <div class="flex-row-wrap mt-14">
+            <button type="button" id="pwa-install-btn" class="btn btn-sm btn-primary" onclick="window.triggerNativePwaInstall()">
+              📲 Cài đặt ứng dụng trên thiết bị này
+            </button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="window.copyAppPublicLink()">
+              Sao chép đường dẫn app
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="modal-lead">
+        Tùy theo thiết bị bạn đang sử dụng, hãy thực hiện đúng các bước xác nhận dưới đây để đưa biểu tượng ứng dụng ra màn hình chính (ứng dụng không tự bỏ qua hộp thoại xác nhận của hệ điều hành):
+      </p>
+
+      <div class="dialogue-list modal-grid">
+        <div class="feedback-item accent-border-brand">
+          <strong>1. iPhone &amp; iPad (iOS / iPadOS — Trình duyệt Safari)</strong>
+          <ol class="clean-list">
+            <li>Mở đường dẫn ứng dụng trong trình duyệt <strong>Safari</strong>.</li>
+            <li>Chạm vào nút <strong>Chia sẻ (Share — hình vuông có mũi tên hướng lên)</strong> trên thanh công cụ.</li>
+            <li>Cuộn xuống chọn <strong>Thêm vào Màn hình chính (Add to Home Screen)</strong>.</li>
+            <li>Chạm <strong>Thêm (Add)</strong> ở góc trên bên phải. Ứng dụng sẽ chạy toàn màn hình như app riêng và dùng được cả khi mất mạng.</li>
+          </ol>
+        </div>
+
+        <div class="feedback-item accent-border-gold">
+          <strong>2. Điện thoại &amp; Máy tính bảng Android (Chrome / Samsung Internet)</strong>
+          <ol class="clean-list">
+            <li>Mở đường dẫn ứng dụng bằng <strong>Chrome</strong> hoặc <strong>Samsung Internet</strong>.</li>
+            <li>Bấm nút <strong>Cài đặt ứng dụng trên thiết bị này</strong> ở trên (nếu trình duyệt đã hỗ trợ), hoặc chạm menu <strong>3 chấm (⋮)</strong>.</li>
+            <li>Chọn <strong>Cài đặt ứng dụng (Install app)</strong> hoặc <strong>Thêm vào màn hình chính (Add to Home screen)</strong>.</li>
+            <li>Bấm <strong>Cài đặt / Thêm</strong> để xác nhận. Biểu tượng tròn thích ứng (<code>maskable</code>) sẽ xuất hiện ngay trên màn hình chính.</li>
+          </ol>
+        </div>
+
+        <div class="feedback-item accent-border-brand">
+          <strong>3. Laptop &amp; PC Windows (Chrome / Edge hoặc Bộ chạy Desktop)</strong>
+          <ul class="clean-list">
+            <li><strong>Cách 1 (Khuyên dùng qua HTTPS):</strong> Mở link bằng <strong>Microsoft Edge</strong> hoặc <strong>Google Chrome</strong> → bấm nút <strong>Cài đặt</strong> ở trên hoặc biểu tượng <strong>Install App</strong> ở thanh địa chỉ → xác nhận <strong>Cài đặt (Install)</strong>.</li>
+            <li><strong>Cách 2 (Mở ngoại tuyến từ thư mục máy tính):</strong> Nhấp đúp tệp <code>Tao_Shortcut_Desktop.bat</code> để tạo biểu tượng <strong>English for Intermediate Learners</strong> ngoài Desktop mở trong cửa sổ riêng biệt.</li>
+          </ul>
+        </div>
+
+        <div class="feedback-item accent-border-gold">
+          <strong>4. MacBook &amp; iMac (macOS — Safari / Chrome / Edge)</strong>
+          <ul class="clean-list">
+            <li><strong>Trên Safari (macOS Sonoma trở lên):</strong> Chọn menu <strong>File → Add to Dock...</strong> rồi bấm <strong>Add</strong>.</li>
+            <li><strong>Trên Chrome / Edge:</strong> Nhấn biểu tượng <strong>Install</strong> trên thanh địa chỉ để tạo app riêng trong thư mục Applications.</li>
+            <li><strong>Chạy cục bộ:</strong> Có thể mở bằng tệp <code>Chay_Ung_Dung_macOS_Linux.command</code> trong gói mã nguồn.</li>
+          </ul>
+        </div>
+
+        <div class="feedback-item">
+          <strong>5. Linux, Chromebook, Smart TV &amp; Thiết bị điện tử khác</strong>
+          <p class="compact-p">
+            Mở trực tiếp đường dẫn HTTPS phía trên bằng bất kỳ trình duyệt hiện đại nào (Chrome, Edge, Firefox, Brave, Samsung Browser trên TV). Các máy tính hỗ trợ PWA (Chromebook, Linux Chrome/Edge) có thể chọn <strong>Install</strong> ngay trên thanh địa chỉ; thiết bị khác có thể lưu dấu trang (Bookmark) để mở lại nhanh chóng.
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="window.closeInstallModal()">Đóng hướng dẫn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="data-lessons.js"></script>
+  <script src="data-studio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
